@@ -139,6 +139,10 @@ test('decline gives all seven cases of a regular noun', () => {
   assert.equal(forms('ტელეფონი'), 'ტელეფონი ტელეფონმა ტელეფონს ტელეფონის ტელეფონით ტელეფონად ტელეფონო');
   assert.equal(decline('თბილისი', 'dative'), 'თბილისს');
   assert.equal(decline('სახლები', 'genitive'), 'სახლების');
+  // These look like nouns that lose a vowel, but keep it.
+  assert.equal(decline('მაუზერი', 'genitive'), 'მაუზერის');
+  assert.equal(decline('ტალავერი', 'genitive'), 'ტალავერის');
+  assert.equal(decline('კომბალი', 'genitive'), 'კომბალის');
 });
 
 test('decline refuses nouns that are not regular instead of guessing', () => {
