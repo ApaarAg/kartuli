@@ -8,3 +8,4 @@ export function findMatch(text: string, query: string): { start: number; end: nu
 export function numberToWords(n: number): string;
 export function slugify(text: string, options?: { maxLength?: number }): string;
 export function syllables(word: string): number;
+export function looksLikeGeorgian(text: string): boolean;

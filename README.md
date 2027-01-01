@@ -35,6 +35,7 @@ filterBy(shops, 'vardebi', (shop) => shop.name); // [{ name: 'ვარდებ
 | Function | What it does |
 | --- | --- |
 | `hasGeorgian(text)` | Is there any Georgian letter? |
+| `looksLikeGeorgian(text)` | Is Latin text probably Georgian? A guess from common words |
 | `toLatin(text)` | Georgian to Latin, national system of 2002 |
 | `toGeorgian(text)` | Latin with apostrophes back to Georgian |
 | `normalize(text)` | One comparable form for either alphabet |
@@ -48,6 +49,7 @@ A [Python version](python/README.md) has just started, and most of its functions
 
 ## Known limits
 
+- `looksLikeGeorgian` checks a short list of common words, so it can miss Georgian sentences that use none of them, and very short text can fool it.
 - `normalize` merges similar letters such as თ and ტ, so a few different words look the same. Use it to search, not to show text.
 - `toGeorgian` reads `ts` as ც, so თ followed by ს does not survive a round trip.
 

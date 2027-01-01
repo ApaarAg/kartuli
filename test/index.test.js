@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterBy, findMatch, hasGeorgian, matches, normalize, numberToWords, slugify, syllables, toGeorgian, toLatin } from '../src/index.js';
+import { filterBy, findMatch, hasGeorgian, looksLikeGeorgian, matches, normalize, numberToWords, slugify, syllables, toGeorgian, toLatin } from '../src/index.js';
 
 test('transliterates with the national system', () => {
   assert.equal(toLatin('წყალი'), "ts'q'ali");
@@ -128,4 +128,21 @@ test('syllables counts Georgian syllables and handles non-Georgian input', () =>
   assert.equal(syllables('123'), 0);
   assert.equal(syllables(''), 0);
   assert.throws(() => syllables(null), TypeError);
+});
+
+test('looksLikeGeorgian detects Georgian typed in Latin letters', () => {
+  assert.equal(looksLikeGeorgian('ra girs vardebi'), true);
+  assert.equal(looksLikeGeorgian('Gamarjoba, rogor xar?'), true);
+  assert.equal(looksLikeGeorgian('es ra aris'), true);
+  assert.equal(looksLikeGeorgian('wyali minda'), true);
+});
+
+test('looksLikeGeorgian rejects English, Georgian script and text without words', () => {
+  assert.equal(looksLikeGeorgian('how much are roses'), false);
+  assert.equal(looksLikeGeorgian('is this an example for me'), false);
+  assert.equal(looksLikeGeorgian('I am sad and so are you'), false);
+  assert.equal(looksLikeGeorgian('რა ღირს ვარდები'), false);
+  assert.equal(looksLikeGeorgian(''), false);
+  assert.equal(looksLikeGeorgian('123 ?!'), false);
+  assert.throws(() => looksLikeGeorgian(null), TypeError);
 });
