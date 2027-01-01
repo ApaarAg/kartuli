@@ -11,3 +11,4 @@ export function syllables(word: string): number;
 export type GrammaticalCase =
   | 'nominative' | 'ergative' | 'dative' | 'genitive' | 'instrumental' | 'adverbial' | 'vocative';
 export function decline(noun: string, grammaticalCase: GrammaticalCase): string;
+export function looksLikeGeorgian(text: string): boolean;
